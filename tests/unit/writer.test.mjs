@@ -6,7 +6,7 @@ import { mkdir, mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import registerWriter from "../../writer.ts";
+import registerWriter from "../../extensions/write-prose.ts";
 import { makeCtx } from "./stub.mjs";
 
 let tool;

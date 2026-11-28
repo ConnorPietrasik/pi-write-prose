@@ -1,0 +1,47 @@
+name: Publish Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  id-token: write # required for npm trusted publishing (OIDC)
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      - name: Verify tag matches package version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version="$(node -p "require('./package.json').version")"
+          if [ "$tag" != "$version" ]; then
+            echo "::error::Tag v${tag} does not match package version ${version}"
+            exit 1
+          fi
+
+      # No devDependencies, build step, or lockfile — nothing to install.
+      # Sanity-check the exact code about to be published; fail the tag instead of
+      # shipping a broken version.
+      - name: Install pi (for types and the test harness)
+        run: npm install -g --no-audit --no-fund @earendil-works/pi-coding-agent
+
+      - name: Unit tests
+        run: PI_PACKAGE="$(npm root -g)/@earendil-works/pi-coding-agent" ./tests/run.sh
+
+      - name: Typecheck
+        run: PI_PACKAGE="$(npm root -g)/@earendil-works/pi-coding-agent" ./typecheck.sh
+
+      # Authenticates via OIDC from the trusted publisher configured on
+      # npmjs.com; no NPM_TOKEN needed. Provenance is attached automatically.
+      - run: npm publish

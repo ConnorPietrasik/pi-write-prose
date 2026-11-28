@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      # tests/run.sh and typecheck.sh resolve pi's type declarations from an installed
+      # pi-coding-agent package; PI_PACKAGE overrides their default path.
+      - name: Install pi (for types and the test harness)
+        run: npm install -g --no-audit --no-fund @earendil-works/pi-coding-agent
+
+      - name: Unit tests
+        run: PI_PACKAGE="$(npm root -g)/@earendil-works/pi-coding-agent" ./tests/run.sh
+
+      - name: Typecheck
+        run: PI_PACKAGE="$(npm root -g)/@earendil-works/pi-coding-agent" ./typecheck.sh

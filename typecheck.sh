@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Typecheck writer.ts against pi's own type declarations.
+# Typecheck extensions/write-prose.ts against pi's own type declarations.
 # Needs node + npm; installs typescript into .typecheck/ on first run.
 #
 #   PI_PACKAGE=/path/to/pi-coding-agent ./typecheck.sh
@@ -31,7 +31,7 @@ cat > "$WORK/tsconfig.json" <<'JSON'
     "allowImportingTsExtensions": true,
     "types": ["node"]
   },
-  "files": ["writer.ts"]
+  "files": ["extensions/write-prose.ts"]
 }
 JSON
 
@@ -44,6 +44,6 @@ ln -sfn "$PI/node_modules/@earendil-works/pi-ai" node_modules/@earendil-works/pi
 ln -sfn "$PI/node_modules/@earendil-works/pi-tui" node_modules/@earendil-works/pi-tui
 ln -sfn "$PI/node_modules/typebox" node_modules/typebox
 ln -sfn "$PI/node_modules/@types" node_modules/@types
-ln -sfn "$HERE/writer.ts" writer.ts
+ln -sfn "$HERE/extensions" extensions
 
-node_modules/.bin/tsc -p tsconfig.json && echo "writer.ts: no type errors"
+node_modules/.bin/tsc -p tsconfig.json && echo "extensions/write-prose.ts: no type errors"

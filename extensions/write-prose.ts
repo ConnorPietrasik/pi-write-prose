@@ -594,7 +594,7 @@ const writeProseTool = defineTool({
 				? theme.fg("warning", `spilled to ${tidy(details.spilledTo)}`)
 				: theme.fg("muted", "returned inline");
 		const over = details.budget !== undefined && (details.words ?? 0) > details.budget * 1.2;
-		const counts = `${details.words ?? 0}/${details.budget ?? ""} words${over ? " (over budget)" : ""}${details.reasoningLevel === "xhigh" ? " · thorough" : ""}${details.filesRead?.length ? `, read ${details.filesRead.length} file${details.filesRead.length === 1 ? "" : "s"}` : ""}`;
+		const counts = `${details.words ?? 0}${details.budget !== undefined ? `/${details.budget}` : ""} words${over ? " (over budget)" : ""}${details.reasoningLevel === "xhigh" ? " · thorough" : ""}${details.filesRead?.length ? `, read ${details.filesRead.length} file${details.filesRead.length === 1 ? "" : "s"}` : ""}`;
 		const usage = result.usage ? ` · ↑${result.usage.input} ↓${result.usage.output} $${result.usage.cost.total.toFixed(4)}` : "";
 		const retriedNote = details.retried ? theme.fg("warning", " · retried") : "";
 		const head = `${theme.fg("success", "✓ ")}${where} ${theme.fg("muted", `${counts} · ${details.model ?? ""}${usage}`)}${retriedNote}`;
