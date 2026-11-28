@@ -19,4 +19,7 @@ ln -sfn "$PI/node_modules/@earendil-works/pi-tui" "$ROOT/node_modules/@earendil-
 ln -sfn "$PI/node_modules/typebox" "$ROOT/node_modules/typebox"
 
 cd "$ROOT"
-node --test tests/unit/
+# Unquoted glob: the shell expands it to a file list, which works on every
+# Node. A bare directory argument (`node --test tests/unit/`) crashes on
+# Node 21-24 — glob-based discovery treats it as a test file to run.
+node --test tests/unit/*.test.mjs

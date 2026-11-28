@@ -29,7 +29,7 @@ The model should invoke `write_prose` with parameters such as:
 - `previous`: The current text when revising instead of writing from scratch
 - `previous_path`: File containing the current text when revising instead of writing from scratch
 - `notes`: Changes to make when revising an existing piece of text (`previous` or `previous_path`)
-- `thorough`: Use xhigh reasoning for more important text
+- `thorough`: Use xhigh reasoning for important text
 - `words`: Word limit for the prose
 
 ## Behavior

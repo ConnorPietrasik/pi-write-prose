@@ -1,6 +1,6 @@
 {
 	"name": "@cpzombie/pi-write-prose",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "pi coding agent extension: write_prose tool that delegates human-facing prose (READMEs, docs, changelogs, emails, copy) to a dedicated writer model",
 	"keywords": [
 		"pi-package",
