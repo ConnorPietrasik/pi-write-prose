@@ -323,7 +323,7 @@ const writeProseTool = defineTool({
 		"Do not use write_prose for code, code comments, or your own replies to the user.",
 		"The writer model cannot see this conversation or the repository, so give write_prose everything it needs through paths (preferred) or source_material.",
 		"Set output_path whenever the deliverable is a file, so the prose is written to disk.",
-		"To revise a piece that is a file, call write_prose again with previous_path (the file) and notes (what to change); for a piece not on disk, use previous with the exact current text. Do not rewrite prose yourself.",
+		"To revise a piece that is a file, call write_prose again with previous_path (the file) and notes (what to change); for a piece not on disk, use previous with the exact current text. Do not rewrite the whole piece yourself; for small changes like a typo or a one-line fix, just edit it directly.",
 		"write_prose already reasons at medium, which is good enough for many tasks; set thorough=true for prose you will publish or that must be exactly right.",
 	],
 	executionMode: "parallel",
