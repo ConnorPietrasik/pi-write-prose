@@ -4,7 +4,7 @@
  * Model selection: `PI_WRITER_MODEL="provider/modelId"` overrides the default.
  *
  * Reasoning is always on (the writer invents facts without it): medium by default,
- * `thorough` raises it to xhigh for prose that has to be exactly right.
+ * `thorough` raises it to xhigh for prose that has to be right.
  */
 
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
@@ -320,11 +320,11 @@ const writeProseTool = defineTool({
 		"Write human-facing prose (docs, READMEs, changelogs, release notes, emails, copy) on the dedicated writer model",
 	promptGuidelines: [
 		"write_prose is the tool for human-facing prose: READMEs, docs, guides, changelogs, release notes, emails, marketing copy, UI strings. Call it whenever such a deliverable runs longer than a few sentences, even when you could write it yourself.",
-		"Do not use write_prose for code, code comments, or your own replies to the user.",
+		"Do not use write_prose for code, code comments, plans, or your own replies to the user.",
 		"The writer model cannot see this conversation or the repository, so give write_prose everything it needs through paths (preferred) or source_material.",
 		"Set output_path whenever the deliverable is a file, so the prose is written to disk.",
 		"To revise a piece that is a file, call write_prose again with previous_path (the file) and notes (what to change); for a piece not on disk, use previous with the exact current text. Do not rewrite the whole piece yourself; for small changes like a typo or a one-line fix, just edit it directly.",
-		"write_prose already reasons at medium, which is good enough for many tasks; set thorough=true for prose you will publish or that must be exactly right.",
+		"write_prose already reasons at medium, which is good enough for many tasks; set thorough=true for prose you will publish or that must be right.",
 	],
 	executionMode: "parallel",
 	parameters: Parameters,
